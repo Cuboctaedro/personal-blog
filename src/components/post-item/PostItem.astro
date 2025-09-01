@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  post: {
+    image: ImageMetadata;
+    title: string;
+    slug: string;
+    intro: string;
+    date: Date;
+  };
+}
+
+const { post } = Astro.props;
+---
+
+<article>
+  {post.image && <Image src={post.image} alt={post.title} />}
+
+  <h2>
+    <a href={`/${post.slug}`}>{post.title}</a>
+  </h2>
+</article>
